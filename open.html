@@ -29,11 +29,17 @@
     document.title = "一覧を作り直す";
     msg.textContent = "PC で一覧を作り直しています…";
     go.textContent = "PC で作り直す";
+  } else if (/^run:[A-Za-z][A-Za-z0-9_]{2,40}$/.test(id)) {
+    // PC のタスクを今すぐ実行する（PC 側が許可リストで判定する。許可外は何も起きない）
+    url = "lifeos-run://" + id.slice(4);
+    document.title = "今すぐ実行";
+    msg.textContent = "PC でタスクを起動しています…";
+    go.textContent = "PC で実行する";
   }
   if (url) {
     go.href = url; go.hidden = false;
     location.href = url;
-    setTimeout(function () { msg.textContent = id === "snapshot" ? "10秒ほどでボードに反映されます。このタブは閉じて構いません。動かないときは下のボタンを押してください。" : "開かないときは下のボタンを押してください。"; }, 1500);
+    setTimeout(function () { msg.textContent = id.indexOf("local_") === 0 ? "開かないときは下のボタンを押してください。" : "このタブは閉じて構いません。ボードには10〜20秒ほどで反映されます。動かないときは下のボタンを押してください。"; }, 1500);
   } else {
     msg.textContent = "リンクの形式が正しくありません。";
   }
