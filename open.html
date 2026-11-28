@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude アプリで開く</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f4f7; color: #1d2230; }
+  main { max-width: 26em; padding: 24px; text-align: center; }
+  a.btn { display: inline-block; margin-top: 12px; padding: 10px 20px; border-radius: 8px; background: #3352c4; color: #fff; text-decoration: none; font-weight: 600; }
+  p { line-height: 1.7; }
+  small { color: #646b7d; }
+  @media (prefers-color-scheme: dark) { body { background: #14161c; color: #e7e9ef; } small { color: #9aa1b3; } }
+</style>
+<main>
+  <p id="msg">Claude アプリを開いています…</p>
+  <a class="btn" id="go" hidden>Claude アプリで開く</a>
+  <p><small>ブラウザが「Claude を開きますか」と聞いたら「開く」を押してください。PC の Claude デスクトップアプリ専用です。</small></p>
+</main>
+<script>
+  // URL の # 以降（セッションID）を Claude デスクトップアプリのリンクに変えて開くだけのページ。何も保存・送信しない。
+  var id = location.hash.slice(1);
+  var msg = document.getElementById("msg"), go = document.getElementById("go");
+  if (/^local_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) {
+    var url = "claude://claude.ai/epitaxy/" + id;
+    go.href = url; go.hidden = false;
+    location.href = url;
+    setTimeout(function () { msg.textContent = "開かないときは下のボタンを押してください。"; }, 1500);
+  } else {
+    msg.textContent = "リンクの形式が正しくありません。";
+  }
+</script>
+</html>
