@@ -15,17 +15,25 @@
 <main>
   <p id="msg">Claude アプリを開いています…</p>
   <a class="btn" id="go" hidden>Claude アプリで開く</a>
-  <p><small>ブラウザが「Claude を開きますか」と聞いたら「開く」を押してください。PC の Claude デスクトップアプリ専用です。</small></p>
+  <p><small>ブラウザが開いてよいか聞いたら「開く」を押してください。PC 専用です。</small></p>
 </main>
 <script>
   // URL の # 以降（セッションID）を Claude デスクトップアプリのリンクに変えて開くだけのページ。何も保存・送信しない。
   var id = location.hash.slice(1);
-  var msg = document.getElementById("msg"), go = document.getElementById("go");
+  var msg = document.getElementById("msg"), go = document.getElementById("go"), url = null;
   if (/^local_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) {
-    var url = "claude://claude.ai/epitaxy/" + id;
+    url = "claude://claude.ai/epitaxy/" + id;
+  } else if (id === "snapshot") {
+    // 定期実行ボードの元データを PC で作り直す（PC 側に専用の登録がある場合だけ動く。固定の動作で、値は渡さない）
+    url = "lifeos-snapshot://run";
+    document.title = "一覧を作り直す";
+    msg.textContent = "PC で一覧を作り直しています…";
+    go.textContent = "PC で作り直す";
+  }
+  if (url) {
     go.href = url; go.hidden = false;
     location.href = url;
-    setTimeout(function () { msg.textContent = "開かないときは下のボタンを押してください。"; }, 1500);
+    setTimeout(function () { msg.textContent = id === "snapshot" ? "10秒ほどでボードに反映されます。このタブは閉じて構いません。動かないときは下のボタンを押してください。" : "開かないときは下のボタンを押してください。"; }, 1500);
   } else {
     msg.textContent = "リンクの形式が正しくありません。";
   }
